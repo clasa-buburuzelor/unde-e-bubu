@@ -4,62 +4,129 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Unde e Bubu?</title>
-  <meta name="description" content="Joc de Crăciun pentru clasa pregătitoare: Bubu se joacă de-a v-ați ascunselea în camera cu bradul. Copiii o caută cu un clic.">
+  <meta name="description" content="Joc de Crăciun de-a v-ați ascunselea cu Bubu, în două variante: pentru clasa pregătitoare, cu un clic după căciulița roșie, și pentru clasa I, cu indicii de citit și cadouri care se amestecă.">
   <meta name="theme-color" content="#0b1a3a">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
-  <link rel="preload" href="assets/bubu.webp" as="image" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* The home page of the game: pick the version for the class.
+       The game itself is v1/ (kindergarten) and v2/ (first grade). */
+    :root {
+      --night: #0b1a3a;
+      --gold: #ffcf3f;
+      --red-dark: #b71c1c;
+      --font: 'Baloo 2', 'Comic Sans MS', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font);
+      color: #fff;
+      background:
+        radial-gradient(circle at 84% 14%, rgba(255, 246, 200, .9) 0 4vmin, rgba(255, 246, 200, .18) 4.2vmin 9vmin, transparent 9.2vmin),
+        linear-gradient(180deg, #0b1a3a 0%, #1c3a78 62%, #a9c4ee 62.2%, #f4f8ff 100%);
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(16px, 4vh, 40px);
+      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      overflow-x: hidden;
+    }
+    /* a few stars */
+    body::before {
+      content: '';
+      position: fixed; inset: 0 0 40% 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 28% 8%, #fff 50%, transparent 51%),
+        radial-gradient(3px 3px at 44% 22%, #fff59d 50%, transparent 51%),
+        radial-gradient(2px 2px at 62% 12%, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 72% 30%, #fff 50%, transparent 51%),
+        radial-gradient(3px 3px at 8% 40%, #fff59d 50%, transparent 51%),
+        radial-gradient(2px 2px at 92% 44%, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 36% 46%, #fff 50%, transparent 51%);
+    }
+    header { text-align: center; position: relative; }
+    header img {
+      width: clamp(96px, 18vmin, 170px);
+      display: block;
+      margin: 0 auto -6px;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .45));
+      animation: peek 3s ease-in-out infinite;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 8vmin, 84px);
+      font-weight: 800;
+      line-height: 1.05;
+      text-shadow: 0 4px 0 var(--red-dark), 0 8px 24px rgba(0, 0, 0, .5);
+    }
+    .choose {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(16px, 3.5vw, 40px);
+      width: min(1000px, 100%);
+      position: relative;
+    }
+    .card {
+      flex: 1 1 280px;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: clamp(18px, 3.5vh, 32px) 20px;
+      border-radius: 32px;
+      border: 6px solid #fff;
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 10px 0 var(--shadow), 0 20px 40px rgba(0, 0, 0, .4);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card:active { transform: translateY(6px); box-shadow: 0 4px 0 var(--shadow), 0 8px 16px rgba(0, 0, 0, .4); }
+    .card:focus-visible { outline: 6px solid var(--gold); outline-offset: 5px; }
+    .card--v1 { --shadow: #155a30; background: radial-gradient(circle at 35% 25%, #5fd68a, #2e9d57 60%, #1d6e3b); }
+    .card--v2 { --shadow: #8a1515; background: radial-gradient(circle at 35% 25%, #ff7a6e, #e53935 60%, #a51d1d); }
+    .icon { font-size: clamp(64px, 12vmin, 110px); line-height: 1.1; }
+    .grade {
+      font-size: clamp(32px, 5.5vmin, 54px);
+      font-weight: 800;
+      line-height: 1.1;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, .25);
+    }
+    .how { font-size: clamp(18px, 2.8vmin, 26px); font-weight: 600; line-height: 1.25; opacity: .95; }
+    @keyframes peek { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-4deg); } }
+    @media (prefers-reduced-motion: reduce) { header img { animation: none; } .card { transition: none; } }
+  </style>
 </head>
 <body>
-  <h1 class="sr-only">Unde e Bubu?</h1>
+  <header>
+    <img src="assets/bubu.webp" alt="">
+    <h1>Unde e Bubu?</h1>
+  </header>
 
-  <!-- The game is drawn on this canvas (js/game.js) -->
-  <canvas id="game" aria-label="Jocul Unde e Bubu?: fă clic pe lucrurile din cameră ca s-o găsești pe Bubu"></canvas>
-
-  <!-- ===== Buttons always on screen (icons only: the children cannot read yet) ===== -->
-  <nav class="hud" aria-label="Comenzi">
-    <button class="hud-btn" id="btnFullscreen" type="button" title="Ecran mare" aria-label="Ecran mare">⛶</button>
+  <nav class="choose" aria-label="Alege varianta jocului">
+    <a class="card card--v1" href="v1/">
+      <span class="icon" aria-hidden="true">🖱️</span>
+      <span class="grade">Pregătitoare</span>
+      <span class="how">Caută căciulița roșie<br>și fă clic pe ea</span>
+    </a>
+    <a class="card card--v2" href="v2/">
+      <span class="icon" aria-hidden="true">📖🎁</span>
+      <span class="grade">Clasa I</span>
+      <span class="how">Citește unde s-a ascuns Bubu<br>și urmărește cadoul</span>
+    </a>
   </nav>
-
-  <!-- ===== Start screen ===== -->
-  <section class="start" id="start" aria-label="Început">
-    <p class="start-title" aria-hidden="true">Unde e Bubu?</p>
-    <button class="play-btn" id="btnPlay" type="button" aria-label="Începe jocul">▶</button>
-    <!-- Teacher button: the story, to read on the interactive board -->
-    <button class="book-btn" id="btnBook" type="button" title="Povestea" aria-label="Povestea">📖</button>
-  </section>
-
-  <!-- ===== Story book (read by the teacher on the interactive board) ===== -->
-  <section class="book" id="book" aria-label="Povestea" hidden>
-    <div class="book-page">
-      <div class="book-art" id="bookArt" aria-hidden="true"></div>
-      <p class="book-text" id="bookText"></p>
-    </div>
-    <div class="book-nav">
-      <button class="book-arrow" id="bookPrev" type="button" aria-label="Pagina anterioară">◀</button>
-      <div class="book-dots" id="bookDots" aria-hidden="true"></div>
-      <button class="book-arrow" id="bookNext" type="button" aria-label="Pagina următoare">▶</button>
-    </div>
-    <button class="book-close" id="bookClose" type="button" aria-label="Închide povestea">✕</button>
-  </section>
-
-  <!-- ===== Button shown at the end: play the next (harder) level ===== -->
-  <!-- Bubu + a big arrow + as many stars as the next level (3 levels; after the last one: 🔁, from the start) -->
-  <button class="again" id="btnAgain" type="button" aria-label="Joacă din nou, mai greu" hidden>
-    <span class="again-stars" id="againStars" aria-hidden="true">⭐⭐</span>
-    <img class="again-bubu" src="assets/bubu.webp" alt="">
-    <span class="again-arrow" id="againArrow" aria-hidden="true">▶</span>
-  </button>
-
-  <noscript><p class="noscript">Pentru acest joc trebuie activat JavaScript în browser.</p></noscript>
-
-  <script src="js/engine.js"></script>
-  <script src="js/art.js"></script>
-  <script src="js/game.js"></script>
-  <script src="js/main.js"></script>
 </body>
 </html>
