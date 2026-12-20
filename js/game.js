@@ -18,6 +18,13 @@
  * Three levels, for the children who finish quickly: on level 2 she hides
  * deeper (only the tip of the hat shows), on level 3 the hats of two friends
  * peek out too, and Bubu changes her hiding place without giving herself away.
+ *
+ * Two versions, at two addresses (the same page, see v1/index.html):
+ *   v1/ — kindergarten: what is described above.
+ *   v2/ — first grade (Game.v2): in each place, two rounds with a written
+ *         clue ("Bubu e după brad.") and no hat peeking out, then a round
+ *         with magic gifts: Bubu goes into one of them, the gifts swap places
+ *         and the children follow the one with Bubu (see makeClue, makeShell).
  */
 (function () {
   'use strict';
@@ -25,6 +32,7 @@
   const PER_SCENE = 3;               // rounds in each place
   const WINDOW = { x: 1060, y: 110, w: 320, h: 320 };
   const Game = {};
+  Game.v2 = /\/v2\/(index\.html)?$/.test(location.pathname);
 
   // ------------------------------------------------------------ the hiding places
   // hit: clickable rectangle · from/to: where the hidden one waits / peeks out
@@ -1447,6 +1455,81 @@
   ];
   const ALL_FRIENDS = ['🐱', '🦊', '🐰', '🦉', '🐿️', '🧸', '🐧', '🦌', '🐶', '🐭'];
 
+  // ------------------------------------------------------------ first grade: the words of the clues
+  // where each hiding place is, as it is written in a clue: "Bubu e după brad."
+  const WHERE = {
+    room: { curtain: 'după perdea', snowman: 'după omul de zăpadă', stocking: 'în ciorap', tree: 'după brad',
+      armchair: 'după fotoliu', basket: 'în coșul cu jucării', gift: 'după cadoul verde', pile: 'după cadouri' },
+    forest: { cabin: 'după cabană', birdhouse: 'după căsuța păsărelelor', rock: 'după piatră', stump: 'după buturugă',
+      pine: 'după brad', snowman: 'după omul de zăpadă', sled: 'după sanie', mound: 'după troian' },
+    kitchen: { cabinet: 'după dulăpior', fridge: 'după frigider', pot: 'în oală', table: 'sub masă',
+      flour: 'după sacul cu făină', chair: 'după scaun' },
+    square: { stall: 'după tarabă', towntree: 'după brad', well: 'în fântână', bench: 'după bancă',
+      bush: 'după tufiș', cart: 'după căruț' },
+    workshop: { cupboard: 'după dulap', table: 'sub masă', sack: 'în sac', drum: 'după tobă',
+      chest: 'după cufăr', boxes: 'după cutii' },
+    lake: { hut: 'după căsuță', fort: 'după zidul de zăpadă', woodpile: 'după lemne', snowman: 'după omul de zăpadă',
+      boat: 'în barcă', lakepine: 'după brad' },
+    stable: { gate: 'după poartă', bales: 'după baloții de fân', barrel: 'după butoi', carrots: 'după sacul cu morcovi',
+      sleigh: 'după sanie', haypile: 'în fân' },
+    candy: { lollipop: 'după acadea', ginger: 'după căsuța de turtă dulce', gingerman: 'după omulețul de turtă dulce',
+      gumdrops: 'după jeleuri', cake: 'după tort', cupcake: 'după brioșă' },
+    class: { shelf: 'după bibliotecă', desk: 'după catedră', globe: 'după glob', bench: 'după bancă',
+      backpack: 'după ghiozdan', toybox: 'în cutia cu stele' },
+    north: { iceberg: 'după sloiul de gheață', igloo: 'în iglu', blocks: 'după cuburile de gheață',
+      mailbox: 'după cutia poștală', drift: 'după troian', giftpile: 'după cadouri' }
+  };
+  // the friends, by name: "Pisica e în sac."
+  const FRIEND_NAMES = {
+    '🐱': 'Pisica', '🐭': 'Șoricelul', '🐶': 'Cățelul', '🐹': 'Hamsterul', '🐰': 'Iepurașul', '🦉': 'Bufnița',
+    '🐧': 'Pinguinul', '🐻': 'Ursul', '🦊': 'Vulpea', '🐿️': 'Veverița', '🦌': 'Renul', '🐦': 'Păsărica',
+    '🦔': 'Ariciul', '🐥': 'Puișorul', '🧸': 'Ursulețul', '🤖': 'Robotul', '🦆': 'Rățușca', '🐵': 'Maimuța',
+    '🐼': 'Panda', '🐟': 'Peștișorul', '🐴': 'Căluțul', '🐑': 'Oița', '🐮': 'Văcuța', '🐔': 'Găina', '🐳': 'Balena'
+  };
+
+  /**
+   * The clue at the top of the screen (first grade): a paper note with one
+   * sentence on each line; the word "Bubu" is red, so the children see
+   * quickly which sentence is about her. It pops in when it appears.
+   */
+  function drawNote(c, lines, t) {
+    const FS = 42, LH = 54, PAD = 36;
+    c.save();
+    c.font = `800 ${FS}px ${E.font}`;
+    const widths = lines.map(l => c.measureText(l).width);
+    const w = Math.max(...widths) + PAD * 2, h = lines.length * LH + 22;
+    const s = E.easeOutBack(Math.min(1, t / 0.4));
+    c.translate(800, 102 + h / 2);
+    c.scale(s, s);
+    c.fillStyle = 'rgba(0,0,0,0.28)';
+    Art.roundRect(c, -w / 2 + 4, -h / 2 + 7, w, h, 26); c.fill();
+    c.fillStyle = '#fffaf0';
+    Art.roundRect(c, -w / 2, -h / 2, w, h, 26); c.fill();
+    c.strokeStyle = '#c62828'; c.lineWidth = 5; c.stroke();
+    c.textAlign = 'left'; c.textBaseline = 'middle';
+    lines.forEach((line, i) => {
+      let x = -widths[i] / 2;
+      const y = -h / 2 + 11 + LH * (i + 0.5) + 2;
+      for (const part of line.split(/(Bubu)/)) {
+        if (!part) continue;
+        c.fillStyle = part === 'Bubu' ? '#d32f2f' : '#1b2440';
+        c.fillText(part, x, y);
+        x += c.measureText(part).width;
+      }
+    });
+    c.restore();
+  }
+
+  // ------------------------------------------------------------ first grade: the magic gifts
+  // n gifts in a row; Bubu goes into one, then they swap places 'swaps' times
+  // ('dur' seconds each swap). Then the children click the one with Bubu.
+  const SHELL = [null,
+    { n: 3, swaps: 4, dur: 0.8, gap: 330, size: 170 },
+    { n: 4, swaps: 6, dur: 0.65, gap: 290, size: 165 },
+    { n: 5, swaps: 8, dur: 0.55, gap: 255, size: 150 }];
+  const SHELL_Y = 640;                   // the middle of the gifts
+  const SHELL_COLOR = '#e53935';
+
   /** Progress at the top: the places, then the stars for this place. */
   // the box at the top holds one icon per place and then the stars
   const ICON_GAP = 54, STAR_GAP = 66, BAR_PAD = 26;
@@ -1559,8 +1642,13 @@
    */
   Game.LEVELS = 3;
   Game.SCENES = SCENES.length;
-  Game.play = function (onEnd, level, firstScene) {
+  Game.play = function (onEnd, level, firstScene, firstRound) {
     level = level || 1;
+    const V2 = Game.v2;
+    const TRICKS = level === 3 && !V2;   // the hats of friends and the silent moves (kindergarten, level 3)
+    let clue = null;                     // first grade: the written clue of this round { lines, t }
+    let shell = null;                    // first grade: the magic gifts (the last round of each place)
+    let misses = 0;                      // first grade: wrong clicks in this round (3: her hat peeks out, to help)
     const depth = level === 1 ? 0.16 : 0.36;
     let moveT = 0, nextMove = 4, sink = 0, moving = -1;   // level 3: Bubu changes her hiding place
     const decoys = new Map();        // level 3: place -> the colours of a friend's hat peeking out there
@@ -1589,7 +1677,154 @@
       places.forEach((p, i) => { p.friend = fr[i % fr.length]; p.shake = 0; });
       peeks.clear();
       decoys.clear();
-      if (level === 3) placeDecoys();
+      if (TRICKS) placeDecoys();
+      misses = 0;
+      clue = shell = null;
+      if (V2) {
+        if (round === PER_SCENE - 1) shell = makeShell();
+        else clue = makeClue();
+      }
+    }
+
+    /**
+     * First grade: the clue says where Bubu is. On level 2 it also says where
+     * one friend is, on level 3 where two friends are (in any order), so
+     * the children must read the sentence that starts with "Bubu".
+     */
+    function makeClue() {
+      const where = WHERE[scene.key];
+      const lines = [], named = new Set();
+      for (const p of E.shuffle(places)) {
+        if (lines.length >= level - 1) break;
+        if (p === hideIn || named.has(p.friend) || !FRIEND_NAMES[p.friend] || !where[p.id]) continue;
+        named.add(p.friend);
+        lines.push(`${FRIEND_NAMES[p.friend]} e ${where[p.id]}.`);
+      }
+      lines.push(`Bubu e ${where[hideIn.id]}.`);
+      return { lines: E.shuffle(lines), t: 0 };
+    }
+
+    /** First grade: the magic gifts. Bubu goes into one; the swaps are planned now. */
+    function makeShell() {
+      const L = SHELL[level];
+      const fr = E.shuffle(scene.friends);
+      const gifts = [];
+      for (let i = 0; i < L.n; i++) gifts.push({ slot: i, open: null, shake: 0, friend: fr[i % fr.length] });
+      const bubu = E.pick(gifts);
+      // most swaps move Bubu's gift, so the children have something to follow
+      const swaps = [];
+      let at = bubu.slot, last = '';
+      for (let k = 0; k < L.swaps; k++) {
+        let a, b;
+        do {
+          a = Math.random() < 0.65 ? at : Math.floor(Math.random() * L.n);
+          b = Math.floor(Math.random() * L.n);
+        } while (a === b || [a, b].sort().join() === last);
+        last = [a, b].sort().join();
+        swaps.push([a, b]);
+        if (at === a) at = b; else if (at === b) at = a;
+      }
+      return { L, gifts, bubu, swaps, phase: 'show', t: 0, k: 0 };
+    }
+    const slotX = i => 800 + (i - (shell.L.n - 1) / 2) * shell.L.gap;
+
+    /** Where a gift is now (it moves while it swaps places). */
+    function giftPos(g) {
+      const sw = shell.phase === 'swap' && shell.t < shell.L.dur ? shell.swaps[shell.k] : null;
+      if (sw && (g.slot === sw[0] || g.slot === sw[1])) {
+        const other = g.slot === sw[0] ? sw[1] : sw[0];
+        const k = E.easeInOut(shell.t / shell.L.dur);
+        const front = g.slot === sw[0];             // one goes in front (down), the other behind (up)
+        return { x: E.lerp(slotX(g.slot), slotX(other), k), y: SHELL_Y + Math.sin(k * Math.PI) * (front ? 45 : -75), front };
+      }
+      return { x: slotX(g.slot), y: SHELL_Y, front: false };
+    }
+
+    function updateShell(dt) {
+      const S = shell;
+      S.t += dt;
+      for (const g of S.gifts) {
+        g.shake = Math.max(0, g.shake - dt);
+        if (g.open) {
+          g.open.t += dt;
+          if (g.open.who !== 'bubu' && g.open.t > 1.7) g.open = null;   // the friend goes back in
+        }
+      }
+      if (S.phase === 'show' && S.t > 2.6) { S.phase = 'swap'; S.t = 0; S.k = 0; }
+      else if (S.phase === 'swap' && S.t > S.L.dur + 0.12) {
+        const [a, b] = S.swaps[S.k];
+        for (const g of S.gifts) { if (g.slot === a) g.slot = b; else if (g.slot === b) g.slot = a; }
+        S.k++;
+        S.t = 0;
+        if (S.k >= S.swaps.length) S.phase = 'pick';
+      }
+    }
+
+    /** How far the one inside a gift is out (0 = hidden inside, 1 = out). */
+    function shellOut(g) {
+      const S = shell;
+      if (g.open) {
+        const t = g.open.t;
+        return g.open.who === 'bubu' ? E.easeOutBack(Math.min(1, t / 0.45)) : Math.min(E.easeOutBack(Math.min(1, t / 0.35)), (1.6 - t) / 0.3);
+      }
+      if (g === S.bubu && S.phase === 'show') return Math.max(0, Math.min(E.easeOutBack(E.clamp((S.t - 0.2) / 0.45, 0, 1)), (2.05 - S.t) / 0.35));
+      return 0;
+    }
+    function shellLid(g) {
+      const S = shell;
+      if (g.open) return Math.min(1, g.open.t / 0.25, g.open.who === 'bubu' ? 1 : (1.7 - g.open.t) / 0.25);
+      if (g === S.bubu && S.phase === 'show') return E.clamp(Math.min(S.t / 0.25, (2.4 - S.t) / 0.3), 0, 1);
+      return 0;
+    }
+
+    function drawShell(c) {
+      const S = shell, s = S.L.size;
+      // the place goes dark, the gifts are in the light
+      c.fillStyle = 'rgba(5,8,20,0.6)';
+      E.fillView(c);
+      const g0 = c.createRadialGradient(800, SHELL_Y + 60, 40, 800, SHELL_Y + 60, 760);
+      g0.addColorStop(0, 'rgba(255,236,170,0.32)');
+      g0.addColorStop(1, 'rgba(255,236,170,0)');
+      c.fillStyle = g0;
+      c.beginPath(); c.ellipse(800, SHELL_Y + 60, 760, 240, 0, 0, Math.PI * 2); c.fill();
+      const list = S.gifts.map(g => ({ g, p: giftPos(g) })).sort((a, b) => a.p.y - b.p.y);
+      for (const { g, p } of list) {
+        c.fillStyle = 'rgba(0,0,0,0.3)';
+        c.beginPath(); c.ellipse(p.x, SHELL_Y + s * 0.42, s * 0.55, s * 0.1, 0, 0, Math.PI * 2); c.fill();
+      }
+      for (const { g, p } of list) {
+        const dx = g.shake > 0 ? Math.sin(g.shake * 45) * 8 : 0, x = p.x + dx;
+        const out = shellOut(g);
+        if (out > 0) {
+          // the one inside comes out of the box (cut off below the box)
+          c.save();
+          c.beginPath(); c.rect(x - s * 1.2, -2000, s * 2.4, p.y + s * 0.4 + 2000); c.clip();
+          const jump = g.open && g.open.who === 'bubu' && state === 'found' ? Math.abs(Math.sin(E.time * 7)) * -12 : 0;
+          if (g.open && g.open.who !== 'bubu') Art.emoji(c, g.open.who, x, E.lerp(p.y + s * 0.35, p.y - s * 0.55, out), s * 0.6);
+          else drawBubu(c, x, E.lerp(p.y + s * 0.55, p.y - s * 0.6, out) + jump, s * 0.85, out > 0.9);
+          c.restore();
+        }
+        // after two wrong gifts, Bubu's gift glows a little, to help
+        Art.gift(c, x, p.y, s, SHELL_COLOR, { lid: shellLid(g), glow: S.phase === 'pick' && g === S.bubu && misses >= 2 && !g.open });
+      }
+    }
+
+    function shellDown(x, y) {
+      const S = shell, s = S.L.size;
+      if (S.phase !== 'pick') return;
+      const g = S.gifts.find(g => Math.abs(x - slotX(g.slot)) < s * 0.62 && y > SHELL_Y - s * 0.8 && y < SHELL_Y + s * 0.55);
+      if (!g || g.open) return;
+      g.shake = 0.35;
+      if (g === S.bubu) {
+        g.open = { who: 'bubu', t: 0 };
+        state = 'found';
+        st = 0;
+        E.burst(slotX(g.slot), SHELL_Y - s * 0.6, Art.SPARKS, 30, 420);
+        flyStar = { x0: slotX(g.slot), y0: SHELL_Y - s * 0.6, t: 0, i: found };
+      } else {
+        g.open = { who: g.friend, t: 0 };
+        misses++;
+      }
     }
 
     /** Level 3: the friends' hats go to places where Bubu is not. */
@@ -1615,6 +1850,7 @@
     }
 
     loadScene(E.clamp(firstScene || 0, 0, SCENES.length - 1));
+    round = found = E.clamp(firstRound || 0, 0, PER_SCENE - 1);   // for testing: start at a later round
     newRound();
     // the level, shown as stars at the start
     E.pop('⭐'.repeat(level), 800, 300, { emoji: true, size: 110, max: 2 });
@@ -1634,9 +1870,11 @@
           this.pendingScene = undefined;
         }
         if (state === 'dark' && st <= 0) state = 'seek';
+        if (clue && state !== 'dark') clue.t += dt;
+        if (shell && state !== 'dark') updateShell(dt);
         // level 3: every few seconds ALL the hats duck (0.35 s) and come up
         // somewhere else (0.35 s), so the movement does not show which one is Bubu
-        if (level === 3 && state === 'seek' && !peeks.has(hideIn)) {
+        if (TRICKS && state === 'seek' && !peeks.has(hideIn)) {
           if (moving < 0) {
             moveT += dt;
             if (moveT > nextMove) moving = 0;
@@ -1681,7 +1919,10 @@
         E.cachedBg(scene.key, scene.bg);
         if (scene.extra) scene.extra(c);
         // Bubu peeks out (hat and head) from the moment the lights come on
-        const bubuPeek = (state === 'seek' || (state === 'dark' && this.pendingScene === undefined)) && !peeks.has(hideIn);
+        // (first grade: no peeking, the clue says where she is; after 3 wrong
+        // clicks her hat peeks out, to help; no peeking at the magic gifts)
+        const bubuPeek = (state === 'seek' || (state === 'dark' && this.pendingScene === undefined)) && !peeks.has(hideIn)
+          && (!V2 || (clue && misses >= 3));
         let bubuOut = null;          // Bubu once she is out: drawn in front of everything
         for (const p of places) {
           const dx = p.shake > 0 ? Math.sin(p.shake * 45) * 8 : 0;
@@ -1708,6 +1949,7 @@
           if (p.clip) c.restore();
           drawPlace(c, p, dx);
         }
+        if (shell) drawShell(c);
         if (bubuOut) {
           const b = bubuOut;
           if (b.clip) { c.save(); c.beginPath(); c.rect(b.clip.x, b.clip.y, b.clip.w, b.clip.h); c.clip(); }
@@ -1738,6 +1980,11 @@
       },
       drawTop(c) {
         if (state !== 'end') drawProgress(c, sceneIdx, found, level);
+        // first grade: the clue, or what to do with the gifts
+        if (state === 'seek' || state === 'found') {
+          if (clue) drawNote(c, clue.lines, clue.t);
+          else if (shell) drawNote(c, [shell.phase === 'pick' ? 'În ce cadou e Bubu?' : 'Urmărește cadoul cu Bubu!'], shell.phase === 'swap' ? 1 : shell.t);
+        }
         if (flyStar) {
           const k = E.easeInOut(Math.min(1, flyStar.t));
           c.fillStyle = '#ffd54f';
@@ -1759,6 +2006,7 @@
       },
       down(x, y) {
         if (state !== 'seek') return;
+        if (shell) { shellDown(x, y); return; }
         // topmost place under the click (places are listed back to front)
         let hit = null;
         for (const p of places) {
@@ -1778,7 +2026,8 @@
           decoys.delete(hit);         // that friend comes out without the hat
           // level 3: while the child looks at the friend, Bubu quietly
           // changes her hiding place (no animation, so nothing gives her away)
-          if (level === 3 && moving < 0) moveBubu(hit);
+          if (TRICKS && moving < 0) moveBubu(hit);
+          misses++;
         }
       }
       // no hint(): the game never shows the pointing hand

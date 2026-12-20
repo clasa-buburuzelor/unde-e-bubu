@@ -1,6 +1,13 @@
 # Unde e Bubu?
 
-Joc de Crăciun pentru clasa pregătitoare (6–7 ani), pentru exersat **clicul**. Copilul nu trebuie să citească nimic.
+Joc de Crăciun de-a v-ați ascunselea, în două variante, la adrese diferite. La adresa simplă (`…/unde-e-bubu/`) e o pagină de unde se alege varianta, cu două butoane mari: **Pregătitoare** și **Clasa I**.
+
+| Adresa | Pentru | Cum se joacă |
+|---|---|---|
+| `…/unde-e-bubu/v1/` | clasa pregătitoare | se caută **căciulița roșie** și se face clic pe ea. Copilul nu trebuie să citească nimic. |
+| `…/unde-e-bubu/v2/` | clasa I | se **citește bilețelul** care spune unde s-a ascuns Bubu, iar la **cadourile fermecate** se urmărește cadoul cu Bubu (vezi [Clasa I](#clasa-i-v2)). |
+
+Ce urmează e scris pentru varianta de pregătitoare (6–7 ani), făcută pentru exersat **clicul**. Diferențele variantei de clasa I sunt la [Clasa I](#clasa-i-v2).
 
 Bubu se joacă de-a v-ați ascunselea în zece locuri, pe rând unul în casă și unul afară: **casa cu bradul** 🏠, **pădurea înzăpezită** 🌲, **bucătăria** 🍪, **piața satului** 🏘️, **atelierul lui Moș Crăciun** 🎁, **lacul înghețat** ⛸️, **grajdul renilor** 🦌, **țara dulciurilor** 🍭, **clasa** 🏫 și **Polul Nord** 🐧. Ninge doar în locurile de afară. În fiecare loc se ascunde de 3 ori, de fiecare dată după alt lucru: brad, ciorap, perdea, omul de zăpadă, căsuța din pădure, frigider, oală, cufăr, sac, butoi, baloți de fân, iglu, cutia poștală a lui Moș Crăciun, acadea, căsuța din turtă dulce, tort, catedră, ghiozdan… Copilul face clic pe lucruri:
 
@@ -21,19 +28,42 @@ La finalul unui nivel apare jos un buton mare, verde, cu Bubu, o săgeată ▶ �
 
 Jocul nu are mânuță care să arate unde trebuie dat clic, nu are sunet, nu are cronometru și nu se poate greși.
 
+## Clasa I (`/v2`)
+
+Aceleași zece locuri, aceleași 3 niveluri și tot 3 steluțe în fiecare loc, dar:
+
+- **Bilețelul (rundele 1 și 2 din fiecare loc).** Bubu nu mai trage cu ochiul. Sus pe ecran apare un bilețel care spune unde s-a ascuns, cu litere de tipar mari: „Bubu e după brad.”, „Bubu e în ciorap.”, „Bubu e sub masă.” Cuvântul **Bubu** e scris cu roșu.
+  1. La nivelul 1, bilețelul are o singură propoziție, cea despre Bubu.
+  2. La nivelul 2 are două propoziții: una despre Bubu și una despre un prieten („Pisica e în sac.”), în ordine întâmplătoare.
+  3. La nivelul 3 are trei propoziții: Bubu și doi prieteni.
+
+  Prietenii din bilețel chiar sunt acolo: dacă un copil face clic pe locul prietenului, iese prietenul acela. Dacă un copil greșește de 3 ori în aceeași rundă, căciulița lui Bubu începe să iasă de după ascunzătoare, ca la pregătitoare, ca să nu rămână nimeni blocat.
+- **Cadourile fermecate (runda 3 din fiecare loc).** Locul se întunecă și apar câteva cadouri roșii, toate la fel. Scrie „Urmărește cadoul cu Bubu!”. Bubu iese dintr-un cadou, se leagănă puțin și intră la loc. Apoi cadourile își schimbă locurile, două câte două. La final scrie „În ce cadou e Bubu?”, iar copilul face clic pe cadou. Dacă nu e cel bun, iese un prieten. După 2 cadouri greșite, cadoul cu Bubu începe să strălucească puțin.
+
+  | Nivel | Cadouri | Schimbări | Cât durează o schimbare |
+  |---|---|---|---|
+  | 1 | 3 | 4 | 0,8 s |
+  | 2 | 4 | 6 | 0,65 s |
+  | 3 | 5 | 8 | 0,55 s |
+
+- La nivelul 3 nu mai sunt căciulile prietenilor și nici mutările pe furiș, pentru că acum greutatea vine din citit și din urmărirea cadourilor.
+- Pe ecranul de start, sub titlu, scrie „Clasa I” (la cealaltă variantă scrie „Pregătitoare”), ca profesorul să vadă imediat ce variantă e deschisă.
+- Ultima pagină a poveștii vorbește despre bilețel și despre cadourile fermecate.
+
 ## Pentru profesor
 
 Butonul **📖** din colțul din stânga jos deschide **povestea** (4 pagini cu text mare), pe care o poți citi la tablă. Paginile se schimbă cu săgețile de pe ecran sau de la tastatură. Butonul verde de pe ultima pagină pornește jocul.
 
 ## Pentru testare
 
-Nivelul și planșa de început se pot alege din adresă, cu `nivel` (1–3) și `plansa` (1–10), de exemplu:
+Nivelul, planșa și runda de început se pot alege din adresă, cu `nivel` (1–3), `plansa` (1–10) și `runda` (1–3), de exemplu:
 
 ```
-index.html?nivel=3&plansa=9
+v1/?nivel=3&plansa=9
+v2/?nivel=2&plansa=4&runda=3
 ```
 
-Butonul ▶ pornește atunci direct nivelul 3, de la planșa 9 (clasa). Fără acești parametri, jocul începe ca de obicei, cu nivelul 1 și planșa 1. Planșele sunt, în ordine: 1 casa cu bradul, 2 pădurea, 3 bucătăria, 4 piața satului, 5 atelierul, 6 lacul, 7 grajdul, 8 țara dulciurilor, 9 clasa, 10 Polul Nord.
+Butonul ▶ pornește atunci direct nivelul 3, de la planșa 9 (clasa). În al doilea exemplu pornește nivelul 2, la piața satului, direct cu cadourile fermecate (la clasa I, runda 3 e cea cu cadourile). Fără acești parametri, jocul începe ca de obicei, cu nivelul 1 și planșa 1. Planșele sunt, în ordine: 1 casa cu bradul, 2 pădurea, 3 bucătăria, 4 piața satului, 5 atelierul, 6 lacul, 7 grajdul, 8 țara dulciurilor, 9 clasa, 10 Polul Nord.
 
 ## Tehnic
 
@@ -42,8 +72,18 @@ HTML + CSS + JavaScript, fără biblioteci și fără sunet. Desenele se fac pe 
 ```
 js/engine.js   canvas, buclă, clicuri, ninsoare, scântei, mânuța
 js/art.js      desene: Bubu, bradul, cadourile, omul de zăpadă…
-js/game.js     jocul (cele zece locuri și ascunzătorile lor)
+js/game.js     jocul (cele zece locuri și ascunzătorile lor; la clasa I: textele bilețelelor și cadourile fermecate)
 js/main.js     ecranul de start, povestea, butoanele
 ```
+
+```
+index.html     pagina de alegere: Pregătitoare sau Clasa I
+v1/index.html  jocul, varianta de pregătitoare
+v2/index.html  jocul, varianta de clasa I (aceeași pagină, copiată identic)
+```
+
+**Cele două adrese.** E un singur joc, fără redirecționări și fără setări pe server, la fel ca la „Sania lui Bubu”. `v1/index.html` și `v2/index.html` sunt aceeași pagină, copiată identic (dacă o schimbi, schimb-o în ambele: `cp v1/index.html v2/index.html`). Pagina are `<base href="../">`, ca să folosească `css/`, `js/` și `assets/` din folderul de deasupra. `js/game.js` se uită la adresă: dacă se termină cu `/v2/`, pornește varianta de clasa I (`Game.v2`), altfel pe cea de pregătitoare.
+
+**Textele bilețelelor** sunt în `js/game.js`, în `WHERE` (unde e fiecare ascunzătoare: „după brad”, „în ciorap”…) și în `FRIEND_NAMES` (numele prietenilor: „Pisica”, „Iepurașul”…).
 
 `engine.js` și `art.js` sunt aceleași (copiate) ca în „Sania lui Bubu” și „Bubu salvează Crăciunul”, ca fiecare joc să poată fi publicat separat.

@@ -26,6 +26,13 @@
       text: 'Copii, <b>faceți clic</b> pe locul unde s-a ascuns Bubu. Uitați-vă bine: Bubu nu stă cuminte și îi iese mereu <b>căciulița roșie</b> de după ascunzătoare! De fiecare dată când o găsiți primiți o <b>steluță</b>.'
     }
   ];
+  // first grade: the last page tells about the clues and the magic gifts
+  if (Game.v2) {
+    PAGES[3] = {
+      art: '<span class="a" style="top:14%;left:12%">📜</span><span class="a float" style="bottom:16%;right:14%">🎁</span><span class="a float" style="bottom:16%;left:16%;animation-delay:-1s">🎁</span><span class="a wiggle" style="top:40%;left:44%">👀</span>',
+      text: 'Copii, Bubu v-a lăsat <b>un bilețel</b> sus pe ecran. <b>Citiți-l</b>: scrie acolo unde s-a ascuns! Apoi Bubu intră într-un <b>cadou fermecat</b>, iar cadourile se amestecă. <b>Urmăriți cu privirea</b> cadoul cu Bubu! De fiecare dată când o găsiți primiți o <b>steluță</b>.'
+    };
+  }
 
   // ------------------------------------------------------------ flow
   function showStart() {
@@ -38,22 +45,24 @@
   let level = 1;
   const nextLevel = () => (level < Game.LEVELS ? level + 1 : 1);
 
-  // for testing: index.html?nivel=3&plansa=9 starts at that level and place
-  // (place 1..10); only the first game uses them, the next levels start at place 1
+  // for testing: v1/?nivel=3&plansa=9 starts at that level and place
+  // (place 1..10); runda=1..3 starts at that round of the place (v2: 3 = the
+  // magic gifts); only the first game uses them, the next levels start at place 1
   const params = new URLSearchParams(location.search);
   const num = (name, max) => {
     const v = parseInt(params.get(name), 10);
     return v >= 1 && v <= max ? v : 1;
   };
   let testScene = num('plansa', Game.SCENES) - 1;
+  let testRound = num('runda', 3) - 1;
   const firstLevel = num('nivel', Game.LEVELS);
 
   function play(lvl) {
     level = lvl;
     $('start').hidden = true;
     $('btnAgain').hidden = true;
-    E.go(Game.play(showAgain, level, testScene));
-    testScene = 0;
+    E.go(Game.play(showAgain, level, testScene, testRound));
+    testScene = testRound = 0;
   }
 
   /** The end button shows Bubu, an arrow and the stars of the next level. */
@@ -113,6 +122,7 @@
     else if (e.key === 'Escape') closeBook();
   });
 
+  $('startGrade').textContent = Game.v2 ? 'Clasa I' : 'Pregătitoare';
   showStart();
   E.start();
 })();
