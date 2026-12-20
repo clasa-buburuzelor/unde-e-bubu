@@ -21,8 +21,10 @@
  *
  * Two versions, at two addresses (the same page, see v1/index.html):
  *   v1/ — kindergarten: what is described above.
- *   v2/ — first grade (Game.v2): in each place, two rounds with a written
- *         clue ("Bubu e după brad.") and no hat peeking out, then a round
+ *   v2/ — first grade (Game.v2): in each place, two rounds with a note
+ *         ("Bubu e după [a small picture of the tree] brad.") and no hat
+ *         peeking out (who reads, reads; who cannot read yet, finds the
+ *         picture), then a round
  *         with magic gifts: Bubu goes into one of them, the gifts swap places
  *         and the children follow the one with Bubu (see makeClue, makeShell).
  */
@@ -1455,50 +1457,47 @@
   ];
   const ALL_FRIENDS = ['🐱', '🦊', '🐰', '🦉', '🐿️', '🧸', '🐧', '🦌', '🐶', '🐭'];
 
-  // ------------------------------------------------------------ first grade: the words of the clues
-  // where each hiding place is, as it is written in a clue: "Bubu e după brad."
+  // ------------------------------------------------------------ first grade: the words of the notes
+  // where each hiding place is, as it is written on the note: "Bubu e după brad."
+  // (the first word is drawn before the picture of the place, the rest after it).
+  // Words that every child knows: the note is for fun before the holiday.
   const WHERE = {
-    // short, simple words: in December the children are still learning the letters
-    room: { curtain: 'după perdea', snowman: 'după omul de nea', stocking: 'în ciorap', tree: 'după brad',
+    room: { curtain: 'după perdea', snowman: 'după omul de zăpadă', stocking: 'în ciorap', tree: 'după brad',
       armchair: 'după fotoliu', basket: 'în coș', gift: 'după cadoul verde', pile: 'după cadouri' },
     forest: { cabin: 'după cabană', birdhouse: 'după căsuța roșie', rock: 'după piatră', stump: 'după butuc',
-      pine: 'după brad', snowman: 'după omul de nea', sled: 'după sanie', mound: 'după troian' },
+      pine: 'după brad', snowman: 'după omul de zăpadă', sled: 'după sanie', mound: 'după zăpadă' },
     kitchen: { cabinet: 'după dulap', fridge: 'după frigider', pot: 'în oală', table: 'sub masă',
       flour: 'după sac', chair: 'după scaun' },
-    square: { stall: 'după tarabă', towntree: 'după brad', well: 'în fântână', bench: 'după bancă',
-      bush: 'după tufiș', cart: 'după căruț' },
+    square: { stall: 'după magazin', towntree: 'după brad', well: 'în fântână', bench: 'după bancă',
+      bush: 'după tufiș', cart: 'după căruță' },
     workshop: { cupboard: 'după dulap', table: 'sub masă', sack: 'în sac', drum: 'după tobă',
-      chest: 'după cufăr', boxes: 'după cutii' },
-    lake: { hut: 'după casă', fort: 'după zid', woodpile: 'după lemne', snowman: 'după omul de nea',
+      chest: 'după ladă', boxes: 'după cutii' },
+    lake: { hut: 'după casă', fort: 'după zid', woodpile: 'după lemne', snowman: 'după omul de zăpadă',
       boat: 'în barcă', lakepine: 'după brad' },
-    stable: { gate: 'după poartă', bales: 'după baloți', barrel: 'după butoi', carrots: 'după morcovi',
-      sleigh: 'după sanie', haypile: 'în fân' },
+    stable: { gate: 'după ușă', bales: 'după fân', barrel: 'după butoi', carrots: 'după morcovi',
+      sleigh: 'după sanie', haypile: 'după paie' },
     candy: { lollipop: 'după acadea', ginger: 'după căsuță', gingerman: 'după omuleț',
       gumdrops: 'după jeleuri', cake: 'după tort', cupcake: 'după brioșă' },
     class: { shelf: 'după raft', desk: 'după catedră', globe: 'după glob', bench: 'după bancă',
       backpack: 'după ghiozdan', toybox: 'în cutie' },
     north: { iceberg: 'după gheață', igloo: 'în iglu', blocks: 'după cuburi',
-      mailbox: 'după cutia roșie', drift: 'după troian', giftpile: 'după cadouri' }
-  };
-  // the friends, by name: "Pisica e în sac."
-  const FRIEND_NAMES = {
-    '🐱': 'Pisica', '🐭': 'Șoricelul', '🐶': 'Cățelul', '🐹': 'Hamsterul', '🐰': 'Iepurașul', '🦉': 'Bufnița',
-    '🐧': 'Pinguinul', '🐻': 'Ursul', '🦊': 'Vulpea', '🐿️': 'Veverița', '🦌': 'Renul', '🐦': 'Păsărica',
-    '🦔': 'Ariciul', '🐥': 'Puișorul', '🧸': 'Ursulețul', '🤖': 'Robotul', '🦆': 'Rățușca', '🐵': 'Maimuța',
-    '🐼': 'Panda', '🐟': 'Peștișorul', '🐴': 'Căluțul', '🐑': 'Oița', '🐮': 'Văcuța', '🐔': 'Găina', '🐳': 'Balena'
+      mailbox: 'după cutia poștală', drift: 'după zăpadă', giftpile: 'după cadouri' }
   };
 
   /**
-   * The clue at the top of the screen (first grade): a paper note with one
-   * sentence on each line; the word "Bubu" is red, so the children see
-   * quickly which sentence is about her. It pops in when it appears.
+   * The note at the top of the screen (first grade): one line made of words
+   * and, on the clue rounds, a small picture of the hiding place (cut out of
+   * the place itself). The word "Bubu" is red. It pops in when it appears.
+   * parts: strings and { place }.
    */
-  function drawNote(c, lines, t) {
-    const FS = 42, LH = 54, PAD = 36;
+  const NOTE_FS = 46, PIC = 104;
+  function drawNote(c, parts, t) {
     c.save();
-    c.font = `800 ${FS}px ${E.font}`;
-    const widths = lines.map(l => c.measureText(l).width);
-    const w = Math.max(...widths) + PAD * 2, h = lines.length * LH + 22;
+    c.font = `800 ${NOTE_FS}px ${E.font}`;
+    const GAP = 14;
+    const widths = parts.map(p => typeof p === 'string' ? c.measureText(p).width : PIC);
+    const hasPic = parts.some(p => typeof p !== 'string');
+    const w = widths.reduce((a, b) => a + b, 0) + GAP * (parts.length - 1) + 72, h = hasPic ? PIC + 24 : 76;
     const s = E.easeOutBack(Math.min(1, t / 0.4));
     c.translate(800, 102 + h / 2);
     c.scale(s, s);
@@ -1508,17 +1507,33 @@
     Art.roundRect(c, -w / 2, -h / 2, w, h, 26); c.fill();
     c.strokeStyle = '#c62828'; c.lineWidth = 5; c.stroke();
     c.textAlign = 'left'; c.textBaseline = 'middle';
-    lines.forEach((line, i) => {
-      let x = -widths[i] / 2;
-      const y = -h / 2 + 11 + LH * (i + 0.5) + 2;
-      for (const part of line.split(/(Bubu)/)) {
-        if (!part) continue;
-        c.fillStyle = part === 'Bubu' ? '#d32f2f' : '#1b2440';
-        c.fillText(part, x, y);
-        x += c.measureText(part).width;
-      }
+    let x = -w / 2 + 36;
+    parts.forEach((part, i) => {
+      if (typeof part === 'string') {
+        let px = x;
+        for (const bit of part.split(/(Bubu)/)) {
+          if (!bit) continue;
+          c.fillStyle = bit === 'Bubu' ? '#d32f2f' : '#1b2440';
+          c.fillText(bit, px, 3);
+          px += c.measureText(bit).width;
+        }
+      } else drawPic(c, part.place, x, -PIC / 2, PIC);
+      x += widths[i] + GAP;
     });
     c.restore();
+  }
+
+  /** A small picture of a hiding place, in a frame (cut out of its sticker). */
+  function drawPic(c, p, x, y, size) {
+    c.fillStyle = '#eaf2ff';
+    Art.roundRect(c, x, y, size, size, 16); c.fill();
+    c.strokeStyle = '#90a4c8'; c.lineWidth = 3; c.stroke();
+    const st = sticker(p), b = p.hit, m = 6;
+    const k = st.img.width / st.w;                       // sticker pixels per stage unit
+    const sx = (b.x - m - st.x0) * k, sy = (b.y - m - st.y0) * k, sw = (b.w + m * 2) * k, sh = (b.h + m * 2) * k;
+    const f = (size - 14) / Math.max(sw, sh);
+    const dw = sw * f, dh = sh * f;
+    c.drawImage(st.img, sx, sy, sw, sh, x + (size - dw) / 2, y + (size - dh) / 2, dw, dh);
   }
 
   // ------------------------------------------------------------ first grade: the magic gifts
@@ -1688,22 +1703,18 @@
     }
 
     /**
-     * First grade: the clue says where Bubu is. On levels 2 and 3 it also says
-     * where one friend is (in any order), so the children must read the
-     * sentence that starts with "Bubu". Never more than two sentences: the
-     * children are still learning to read; level 3 is harder at the gifts.
+     * First grade: the note says where Bubu is, with a small picture of the
+     * place: "Bubu e după [picture] brad." Who reads, reads; who cannot read
+     * yet, finds the picture. Always one sentence: the levels get harder
+     * only at the magic gifts.
      */
     function makeClue() {
-      const where = WHERE[scene.key];
-      const lines = [], named = new Set();
-      for (const p of E.shuffle(places)) {
-        if (lines.length >= Math.min(level - 1, 1)) break;
-        if (p === hideIn || named.has(p.friend) || !FRIEND_NAMES[p.friend] || !where[p.id]) continue;
-        named.add(p.friend);
-        lines.push(`${FRIEND_NAMES[p.friend]} e ${where[p.id]}.`);
-      }
-      lines.push(`Bubu e ${where[hideIn.id]}.`);
-      return { lines: E.shuffle(lines), t: 0 };
+      const words = WHERE[scene.key][hideIn.id] || 'după';
+      const sp = words.indexOf(' ');
+      const prep = sp < 0 ? words : words.slice(0, sp), noun = sp < 0 ? '' : words.slice(sp + 1);
+      const parts = [`Bubu e ${prep}`, { place: hideIn }];
+      if (noun) parts.push(`${noun}.`);
+      return { parts, t: 0 };
     }
 
     /** First grade: the magic gifts. Bubu goes into one; the swaps are planned now. */
@@ -1984,7 +1995,7 @@
         if (state !== 'end') drawProgress(c, sceneIdx, found, level);
         // first grade: the clue, or what to do with the gifts
         if (state === 'seek' || state === 'found') {
-          if (clue) drawNote(c, clue.lines, clue.t);
+          if (clue) drawNote(c, clue.parts, clue.t);
           else if (shell) drawNote(c, [shell.phase === 'pick' ? 'În ce cadou e Bubu?' : 'Urmărește cadoul cu Bubu!'], shell.phase === 'swap' ? 1 : shell.t);
         }
         if (flyStar) {

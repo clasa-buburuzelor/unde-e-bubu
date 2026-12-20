@@ -5,7 +5,7 @@ Joc de Crăciun de-a v-ați ascunselea, în două variante, la adrese diferite. 
 | Adresa | Pentru | Cum se joacă |
 |---|---|---|
 | `…/unde-e-bubu/v1/` | clasa pregătitoare | se caută **căciulița roșie** și se face clic pe ea. Copilul nu trebuie să citească nimic. |
-| `…/unde-e-bubu/v2/` | clasa I | se **citește bilețelul** care spune unde s-a ascuns Bubu, iar la **cadourile fermecate** se urmărește cadoul cu Bubu (vezi [Clasa I](#clasa-i-v2)). |
+| `…/unde-e-bubu/v2/` | clasa I | se **citește bilețelul** (care are și un desen) ce spune unde s-a ascuns Bubu, iar la **cadourile fermecate** se urmărește cadoul cu Bubu (vezi [Clasa I](#clasa-i-v2)). |
 
 Ce urmează e scris pentru varianta de pregătitoare (6–7 ani), făcută pentru exersat **clicul**. Diferențele variantei de clasa I sunt la [Clasa I](#clasa-i-v2).
 
@@ -32,11 +32,9 @@ Jocul nu are mânuță care să arate unde trebuie dat clic, nu are sunet, nu ar
 
 Aceleași zece locuri, aceleași 3 niveluri și tot 3 steluțe în fiecare loc, dar:
 
-- **Bilețelul (rundele 1 și 2 din fiecare loc).** Bubu nu mai trage cu ochiul. Sus pe ecran apare un bilețel care spune unde s-a ascuns, cu litere de tipar mari: „Bubu e după brad.”, „Bubu e în ciorap.”, „Bubu e sub masă.” Cuvântul **Bubu** e scris cu roșu. Textele sunt scurte, cu cuvinte simple („după tort”, „în sac”, „după raft”), pentru că în decembrie copiii încă învață literele.
-  1. La nivelul 1, bilețelul are o singură propoziție, cea despre Bubu.
-  2. La nivelurile 2 și 3 are două propoziții: una despre Bubu și una despre un prieten („Pisica e în sac.”), în ordine întâmplătoare. Nivelul 3 e mai greu doar la cadouri.
+- **Bilețelul cu desen (rundele 1 și 2 din fiecare loc).** Bubu nu mai trage cu ochiul. Sus pe ecran apare un bilețel care spune unde s-a ascuns, cu un desen mic al ascunzătorii în mijlocul propoziției: „Bubu e după [desenul bradului] brad.”, „Bubu e în [desenul ciorapului] ciorap.” Desenul e decupat chiar din planșă. Cine știe să citească, citește; cine nu știe încă, recunoaște desenul. Cuvântul **Bubu** e scris cu roșu. E o singură propoziție, la toate nivelurile, cu cuvinte pe care le știe orice copil („după tort”, „în sac”, „după raft”): jocul e pentru relaxare, înainte de vacanță.
 
-  Prietenii din bilețel chiar sunt acolo: dacă un copil face clic pe locul prietenului, iese prietenul acela. Dacă un copil greșește de 3 ori în aceeași rundă, căciulița lui Bubu începe să iasă de după ascunzătoare, ca la pregătitoare, ca să nu rămână nimeni blocat.
+  Dacă un copil greșește de 3 ori în aceeași rundă, căciulița lui Bubu începe să iasă de după ascunzătoare, ca la pregătitoare, ca să nu rămână nimeni blocat.
 - **Cadourile fermecate (runda 3 din fiecare loc).** Locul se întunecă și apar câteva cadouri roșii, toate la fel. Scrie „Urmărește cadoul cu Bubu!”. Bubu iese dintr-un cadou, se leagănă puțin și intră la loc. Apoi cadourile își schimbă locurile, două câte două. La final scrie „În ce cadou e Bubu?”, iar copilul face clic pe cadou. Dacă nu e cel bun, iese un prieten. După 2 cadouri greșite, cadoul cu Bubu începe să strălucească puțin.
 
   | Nivel | Cadouri | Schimbări | Cât durează o schimbare |
@@ -45,7 +43,7 @@ Aceleași zece locuri, aceleași 3 niveluri și tot 3 steluțe în fiecare loc, 
   | 2 | 4 | 6 | 0,65 s |
   | 3 | 5 | 8 | 0,65 s |
 
-- La nivelul 3 nu mai sunt căciulile prietenilor și nici mutările pe furiș, pentru că acum greutatea vine din citit și din urmărirea cadourilor.
+- La nivelul 3 nu mai sunt căciulile prietenilor și nici mutările pe furiș. Nivelurile se deosebesc doar la cadourile fermecate.
 - Ultima pagină a poveștii vorbește despre bilețel și despre cadourile fermecate.
 
 ## Pentru profesor
@@ -70,7 +68,7 @@ HTML + CSS + JavaScript, fără biblioteci și fără sunet. Desenele se fac pe 
 ```
 js/engine.js   canvas, buclă, clicuri, ninsoare, scântei, mânuța
 js/art.js      desene: Bubu, bradul, cadourile, omul de zăpadă…
-js/game.js     jocul (cele zece locuri și ascunzătorile lor; la clasa I: textele bilețelelor și cadourile fermecate)
+js/game.js     jocul (cele zece locuri și ascunzătorile lor; la clasa I: bilețelele cu desen și cadourile fermecate)
 js/main.js     ecranul de start, povestea, butoanele
 ```
 
@@ -82,6 +80,6 @@ v2/index.html  jocul, varianta de clasa I (aceeași pagină, copiată identic)
 
 **Cele două adrese.** E un singur joc, fără redirecționări și fără setări pe server, la fel ca la „Sania lui Bubu”. `v1/index.html` și `v2/index.html` sunt aceeași pagină, copiată identic (dacă o schimbi, schimb-o în ambele: `cp v1/index.html v2/index.html`). Pagina are `<base href="../">`, ca să folosească `css/`, `js/` și `assets/` din folderul de deasupra. `js/game.js` se uită la adresă: dacă se termină cu `/v2/`, pornește varianta de clasa I (`Game.v2`), altfel pe cea de pregătitoare.
 
-**Textele bilețelelor** sunt în `js/game.js`, în `WHERE` (unde e fiecare ascunzătoare: „după brad”, „în ciorap”…) și în `FRIEND_NAMES` (numele prietenilor: „Pisica”, „Iepurașul”…).
+**Textele bilețelelor** sunt în `js/game.js`, în `WHERE` (unde e fiecare ascunzătoare: „după brad”, „în ciorap”…) Primul cuvânt („după”, „în”, „sub”) se scrie înaintea desenului, restul după el.
 
 `engine.js` și `art.js` sunt aceleași (copiate) ca în „Sania lui Bubu” și „Bubu salvează Crăciunul”, ca fiecare joc să poată fi publicat separat.

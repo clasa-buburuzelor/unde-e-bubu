@@ -30,7 +30,7 @@
   if (Game.v2) {
     PAGES[3] = {
       art: '<span class="a" style="top:14%;left:12%">📜</span><span class="a float" style="bottom:16%;right:14%">🎁</span><span class="a float" style="bottom:16%;left:16%;animation-delay:-1s">🎁</span><span class="a wiggle" style="top:40%;left:44%">👀</span>',
-      text: 'Copii, Bubu v-a lăsat <b>un bilețel</b> sus pe ecran. <b>Citiți-l</b>: scrie acolo unde s-a ascuns! Apoi Bubu intră într-un <b>cadou fermecat</b>, iar cadourile se amestecă. <b>Urmăriți cu privirea</b> cadoul cu Bubu! De fiecare dată când o găsiți primiți o <b>steluță</b>.'
+      text: 'Copii, Bubu v-a lăsat <b>un bilețel</b> sus pe ecran. Pe bilețel scrie și e <b>desenat</b> unde s-a ascuns! Apoi Bubu intră într-un <b>cadou fermecat</b>, iar cadourile se amestecă. <b>Urmăriți cu privirea</b> cadoul cu Bubu! De fiecare dată când o găsiți primiți o <b>steluță</b>.'
     };
   }
 
