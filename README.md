@@ -34,6 +34,10 @@ Aceleași zece locuri, aceleași 3 niveluri și tot 3 steluțe în fiecare loc, 
 
 - **Bilețelul cu desen (rundele 1 și 2 din fiecare loc).** Bubu nu mai trage cu ochiul. Sus pe ecran apare un bilețel care spune unde s-a ascuns, cu un desen mic al ascunzătorii în mijlocul propoziției: „Bubu e după [desenul bradului] brad.”, „Bubu e în [desenul ciorapului] ciorap.” Desenul e decupat chiar din planșă. Cine știe să citească, citește; cine nu știe încă, recunoaște desenul. Cuvântul **Bubu** e scris cu roșu. E o singură propoziție, la toate nivelurile, cu cuvinte pe care le știe orice copil („după tort”, „în sac”, „după raft”): jocul e pentru relaxare, înainte de vacanță.
 
+  1. La nivelul 1, desenul e pe bilețel de la început.
+  2. La nivelul 2, în locul desenului e întâi un „?”. Desenul apare după 5 secunde, ca acei copii care pot să încerce mai întâi să citească singuri.
+  3. La nivelul 3, bilețelul are doar text, fără desen.
+
   Dacă un copil greșește de 3 ori în aceeași rundă, căciulița lui Bubu începe să iasă de după ascunzătoare, ca la pregătitoare, ca să nu rămână nimeni blocat.
 - **Cadourile fermecate (runda 3 din fiecare loc).** Locul se întunecă și apar câteva cadouri roșii, toate la fel. Scrie „Urmărește cadoul cu Bubu!”. Bubu iese dintr-un cadou, se leagănă puțin și intră la loc. Apoi cadourile își schimbă locurile, două câte două. La final scrie „În ce cadou e Bubu?”, iar copilul face clic pe cadou. Dacă nu e cel bun, iese un prieten. După 2 cadouri greșite, cadoul cu Bubu începe să strălucească puțin.
 
@@ -43,7 +47,7 @@ Aceleași zece locuri, aceleași 3 niveluri și tot 3 steluțe în fiecare loc, 
   | 2 | 4 | 6 | 0,65 s |
   | 3 | 5 | 8 | 0,65 s |
 
-- La nivelul 3 nu mai sunt căciulile prietenilor și nici mutările pe furiș. Nivelurile se deosebesc doar la cadourile fermecate.
+- La nivelul 3 nu mai sunt căciulile prietenilor și nici mutările pe furiș. Nivelurile se deosebesc la desenul de pe bilețel și la cadourile fermecate.
 - Ultima pagină a poveștii vorbește despre bilețel și despre cadourile fermecate.
 
 ## Pentru profesor

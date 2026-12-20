@@ -1488,7 +1488,8 @@
    * The note at the top of the screen (first grade): one line made of words
    * and, on the clue rounds, a small picture of the hiding place (cut out of
    * the place itself). The word "Bubu" is red. It pops in when it appears.
-   * parts: strings and { place }.
+   * parts: strings and { place, k }: k = 0 shows a "?" in the frame (the
+   * picture comes later), 0..1 the picture pops in.
    */
   const NOTE_FS = 46, PIC = 104;
   function drawNote(c, parts, t) {
@@ -1517,23 +1518,36 @@
           c.fillText(bit, px, 3);
           px += c.measureText(bit).width;
         }
-      } else drawPic(c, part.place, x, -PIC / 2, PIC);
+      } else drawPic(c, part.place, x, -PIC / 2, PIC, part.k);
       x += widths[i] + GAP;
     });
     c.restore();
   }
 
-  /** A small picture of a hiding place, in a frame (cut out of its sticker). */
-  function drawPic(c, p, x, y, size) {
+  /** A small picture of a hiding place, in a frame (cut out of its sticker); k < 1: it pops in, 0: a "?". */
+  function drawPic(c, p, x, y, size, k) {
     c.fillStyle = '#eaf2ff';
     Art.roundRect(c, x, y, size, size, 16); c.fill();
     c.strokeStyle = '#90a4c8'; c.lineWidth = 3; c.stroke();
+    if (!(k > 0)) {
+      c.fillStyle = '#90a4c8';
+      c.textAlign = 'center';
+      c.fillText('?', x + size / 2, y + size / 2 + 3);
+      c.textAlign = 'left';
+      return;
+    }
+    if (k < 1) {
+      const z = E.easeOutBack(k);
+      c.save();
+      c.translate(x + size / 2, y + size / 2); c.scale(z, z); c.translate(-(x + size / 2), -(y + size / 2));
+    }
     const st = sticker(p), b = p.hit, m = 6;
-    const k = st.img.width / st.w;                       // sticker pixels per stage unit
-    const sx = (b.x - m - st.x0) * k, sy = (b.y - m - st.y0) * k, sw = (b.w + m * 2) * k, sh = (b.h + m * 2) * k;
+    const px = st.img.width / st.w;                      // sticker pixels per stage unit
+    const sx = (b.x - m - st.x0) * px, sy = (b.y - m - st.y0) * px, sw = (b.w + m * 2) * px, sh = (b.h + m * 2) * px;
     const f = (size - 14) / Math.max(sw, sh);
     const dw = sw * f, dh = sh * f;
     c.drawImage(st.img, sx, sy, sw, sh, x + (size - dw) / 2, y + (size - dh) / 2, dw, dh);
+    if (k < 1) c.restore();
   }
 
   // ------------------------------------------------------------ first grade: the magic gifts
@@ -1705,16 +1719,23 @@
     /**
      * First grade: the note says where Bubu is, with a small picture of the
      * place: "Bubu e după [picture] brad." Who reads, reads; who cannot read
-     * yet, finds the picture. Always one sentence: the levels get harder
-     * only at the magic gifts.
+     * yet, finds the picture. Always one sentence. The picture comes:
+     * level 1 at once; level 2 after PIC_LATE seconds (a "?" until then, so
+     * the children try to read first); level 3 never (only words; after 3
+     * wrong clicks her hat still peeks out, so nobody gets stuck).
      */
+    const PIC_LATE = 5;
     function makeClue() {
       const words = WHERE[scene.key][hideIn.id] || 'după';
       const sp = words.indexOf(' ');
-      const prep = sp < 0 ? words : words.slice(0, sp), noun = sp < 0 ? '' : words.slice(sp + 1);
-      const parts = [`Bubu e ${prep}`, { place: hideIn }];
-      if (noun) parts.push(`${noun}.`);
-      return { parts, t: 0 };
+      return { prep: sp < 0 ? words : words.slice(0, sp), noun: sp < 0 ? '' : words.slice(sp + 1), t: 0 };
+    }
+    function clueParts(cl) {
+      if (level >= 3) return [`Bubu e ${cl.prep}${cl.noun ? ' ' + cl.noun : ''}.`];
+      const k = level === 1 ? 1 : E.clamp((cl.t - PIC_LATE) / 0.4, 0, 1);
+      const parts = [`Bubu e ${cl.prep}`, { place: hideIn, k }];
+      if (cl.noun) parts.push(`${cl.noun}.`);
+      return parts;
     }
 
     /** First grade: the magic gifts. Bubu goes into one; the swaps are planned now. */
@@ -1995,7 +2016,7 @@
         if (state !== 'end') drawProgress(c, sceneIdx, found, level);
         // first grade: the clue, or what to do with the gifts
         if (state === 'seek' || state === 'found') {
-          if (clue) drawNote(c, clue.parts, clue.t);
+          if (clue) drawNote(c, clueParts(clue), clue.t);
           else if (shell) drawNote(c, [shell.phase === 'pick' ? 'În ce cadou e Bubu?' : 'Urmărește cadoul cu Bubu!'], shell.phase === 'swap' ? 1 : shell.t);
         }
         if (flyStar) {
