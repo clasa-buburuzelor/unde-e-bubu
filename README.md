@@ -32,10 +32,9 @@ Jocul nu are mânuță care să arate unde trebuie dat clic, nu are sunet, nu ar
 
 Aceleași zece locuri, aceleași 3 niveluri și tot 3 steluțe în fiecare loc, dar:
 
-- **Bilețelul (rundele 1 și 2 din fiecare loc).** Bubu nu mai trage cu ochiul. Sus pe ecran apare un bilețel care spune unde s-a ascuns, cu litere de tipar mari: „Bubu e după brad.”, „Bubu e în ciorap.”, „Bubu e sub masă.” Cuvântul **Bubu** e scris cu roșu.
+- **Bilețelul (rundele 1 și 2 din fiecare loc).** Bubu nu mai trage cu ochiul. Sus pe ecran apare un bilețel care spune unde s-a ascuns, cu litere de tipar mari: „Bubu e după brad.”, „Bubu e în ciorap.”, „Bubu e sub masă.” Cuvântul **Bubu** e scris cu roșu. Textele sunt scurte, cu cuvinte simple („după tort”, „în sac”, „după raft”), pentru că în decembrie copiii încă învață literele.
   1. La nivelul 1, bilețelul are o singură propoziție, cea despre Bubu.
-  2. La nivelul 2 are două propoziții: una despre Bubu și una despre un prieten („Pisica e în sac.”), în ordine întâmplătoare.
-  3. La nivelul 3 are trei propoziții: Bubu și doi prieteni.
+  2. La nivelurile 2 și 3 are două propoziții: una despre Bubu și una despre un prieten („Pisica e în sac.”), în ordine întâmplătoare. Nivelul 3 e mai greu doar la cadouri.
 
   Prietenii din bilețel chiar sunt acolo: dacă un copil face clic pe locul prietenului, iese prietenul acela. Dacă un copil greșește de 3 ori în aceeași rundă, căciulița lui Bubu începe să iasă de după ascunzătoare, ca la pregătitoare, ca să nu rămână nimeni blocat.
 - **Cadourile fermecate (runda 3 din fiecare loc).** Locul se întunecă și apar câteva cadouri roșii, toate la fel. Scrie „Urmărește cadoul cu Bubu!”. Bubu iese dintr-un cadou, se leagănă puțin și intră la loc. Apoi cadourile își schimbă locurile, două câte două. La final scrie „În ce cadou e Bubu?”, iar copilul face clic pe cadou. Dacă nu e cel bun, iese un prieten. După 2 cadouri greșite, cadoul cu Bubu începe să strălucească puțin.
@@ -44,7 +43,7 @@ Aceleași zece locuri, aceleași 3 niveluri și tot 3 steluțe în fiecare loc, 
   |---|---|---|---|
   | 1 | 3 | 4 | 0,8 s |
   | 2 | 4 | 6 | 0,65 s |
-  | 3 | 5 | 8 | 0,55 s |
+  | 3 | 5 | 8 | 0,65 s |
 
 - La nivelul 3 nu mai sunt căciulile prietenilor și nici mutările pe furiș, pentru că acum greutatea vine din citit și din urmărirea cadourilor.
 - Ultima pagină a poveștii vorbește despre bilețel și despre cadourile fermecate.

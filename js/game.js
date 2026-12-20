@@ -1458,26 +1458,27 @@
   // ------------------------------------------------------------ first grade: the words of the clues
   // where each hiding place is, as it is written in a clue: "Bubu e după brad."
   const WHERE = {
-    room: { curtain: 'după perdea', snowman: 'după omul de zăpadă', stocking: 'în ciorap', tree: 'după brad',
-      armchair: 'după fotoliu', basket: 'în coșul cu jucării', gift: 'după cadoul verde', pile: 'după cadouri' },
-    forest: { cabin: 'după cabană', birdhouse: 'după căsuța păsărelelor', rock: 'după piatră', stump: 'după buturugă',
-      pine: 'după brad', snowman: 'după omul de zăpadă', sled: 'după sanie', mound: 'după troian' },
-    kitchen: { cabinet: 'după dulăpior', fridge: 'după frigider', pot: 'în oală', table: 'sub masă',
-      flour: 'după sacul cu făină', chair: 'după scaun' },
+    // short, simple words: in December the children are still learning the letters
+    room: { curtain: 'după perdea', snowman: 'după omul de nea', stocking: 'în ciorap', tree: 'după brad',
+      armchair: 'după fotoliu', basket: 'în coș', gift: 'după cadoul verde', pile: 'după cadouri' },
+    forest: { cabin: 'după cabană', birdhouse: 'după căsuța roșie', rock: 'după piatră', stump: 'după butuc',
+      pine: 'după brad', snowman: 'după omul de nea', sled: 'după sanie', mound: 'după troian' },
+    kitchen: { cabinet: 'după dulap', fridge: 'după frigider', pot: 'în oală', table: 'sub masă',
+      flour: 'după sac', chair: 'după scaun' },
     square: { stall: 'după tarabă', towntree: 'după brad', well: 'în fântână', bench: 'după bancă',
       bush: 'după tufiș', cart: 'după căruț' },
     workshop: { cupboard: 'după dulap', table: 'sub masă', sack: 'în sac', drum: 'după tobă',
       chest: 'după cufăr', boxes: 'după cutii' },
-    lake: { hut: 'după căsuță', fort: 'după zidul de zăpadă', woodpile: 'după lemne', snowman: 'după omul de zăpadă',
+    lake: { hut: 'după casă', fort: 'după zid', woodpile: 'după lemne', snowman: 'după omul de nea',
       boat: 'în barcă', lakepine: 'după brad' },
-    stable: { gate: 'după poartă', bales: 'după baloții de fân', barrel: 'după butoi', carrots: 'după sacul cu morcovi',
+    stable: { gate: 'după poartă', bales: 'după baloți', barrel: 'după butoi', carrots: 'după morcovi',
       sleigh: 'după sanie', haypile: 'în fân' },
-    candy: { lollipop: 'după acadea', ginger: 'după căsuța de turtă dulce', gingerman: 'după omulețul de turtă dulce',
+    candy: { lollipop: 'după acadea', ginger: 'după căsuță', gingerman: 'după omuleț',
       gumdrops: 'după jeleuri', cake: 'după tort', cupcake: 'după brioșă' },
-    class: { shelf: 'după bibliotecă', desk: 'după catedră', globe: 'după glob', bench: 'după bancă',
-      backpack: 'după ghiozdan', toybox: 'în cutia cu stele' },
-    north: { iceberg: 'după sloiul de gheață', igloo: 'în iglu', blocks: 'după cuburile de gheață',
-      mailbox: 'după cutia poștală', drift: 'după troian', giftpile: 'după cadouri' }
+    class: { shelf: 'după raft', desk: 'după catedră', globe: 'după glob', bench: 'după bancă',
+      backpack: 'după ghiozdan', toybox: 'în cutie' },
+    north: { iceberg: 'după gheață', igloo: 'în iglu', blocks: 'după cuburi',
+      mailbox: 'după cutia roșie', drift: 'după troian', giftpile: 'după cadouri' }
   };
   // the friends, by name: "Pisica e în sac."
   const FRIEND_NAMES = {
@@ -1526,7 +1527,7 @@
   const SHELL = [null,
     { n: 3, swaps: 4, dur: 0.8, gap: 330, size: 170 },
     { n: 4, swaps: 6, dur: 0.65, gap: 290, size: 165 },
-    { n: 5, swaps: 8, dur: 0.55, gap: 255, size: 150 }];
+    { n: 5, swaps: 8, dur: 0.65, gap: 255, size: 150 }];
   const SHELL_Y = 640;                   // the middle of the gifts
   const SHELL_COLOR = '#e53935';
 
@@ -1687,15 +1688,16 @@
     }
 
     /**
-     * First grade: the clue says where Bubu is. On level 2 it also says where
-     * one friend is, on level 3 where two friends are (in any order), so
-     * the children must read the sentence that starts with "Bubu".
+     * First grade: the clue says where Bubu is. On levels 2 and 3 it also says
+     * where one friend is (in any order), so the children must read the
+     * sentence that starts with "Bubu". Never more than two sentences: the
+     * children are still learning to read; level 3 is harder at the gifts.
      */
     function makeClue() {
       const where = WHERE[scene.key];
       const lines = [], named = new Set();
       for (const p of E.shuffle(places)) {
-        if (lines.length >= level - 1) break;
+        if (lines.length >= Math.min(level - 1, 1)) break;
         if (p === hideIn || named.has(p.friend) || !FRIEND_NAMES[p.friend] || !where[p.id]) continue;
         named.add(p.friend);
         lines.push(`${FRIEND_NAMES[p.friend]} e ${where[p.id]}.`);
