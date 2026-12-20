@@ -122,7 +122,6 @@
     else if (e.key === 'Escape') closeBook();
   });
 
-  $('startGrade').textContent = Game.v2 ? 'Clasa I' : 'Pregătitoare';
   showStart();
   E.start();
 })();

@@ -47,7 +47,6 @@ Aceleași zece locuri, aceleași 3 niveluri și tot 3 steluțe în fiecare loc, 
   | 3 | 5 | 8 | 0,55 s |
 
 - La nivelul 3 nu mai sunt căciulile prietenilor și nici mutările pe furiș, pentru că acum greutatea vine din citit și din urmărirea cadourilor.
-- Pe ecranul de start, sub titlu, scrie „Clasa I” (la cealaltă variantă scrie „Pregătitoare”), ca profesorul să vadă imediat ce variantă e deschisă.
 - Ultima pagină a poveștii vorbește despre bilețel și despre cadourile fermecate.
 
 ## Pentru profesor

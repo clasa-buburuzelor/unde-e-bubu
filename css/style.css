@@ -94,18 +94,6 @@ button:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
   color: #fff;
   text-shadow: 0 4px 0 var(--red-dark), 0 8px 24px rgba(0, 0, 0, .5);
 }
-/* which version this is (for the teacher): Pregătitoare / Clasa I */
-.start-grade {
-  margin: .4em 0 0;
-  padding: .05em .8em;
-  border-radius: 999px;
-  border: 4px solid #fff;
-  background: rgba(19, 41, 90, .75);
-  font-size: clamp(20px, 3vw, 34px);
-  font-weight: 800;
-  color: #fff;
-}
-.start-grade:empty { display: none; }
 
 .play-btn {
   margin-top: 4vh;
